@@ -31,7 +31,7 @@ See [CHANGELOG.md](CHANGELOG.md) for the full list.
 ## Features
 
 - Hash a single file or recursively hash every file under a folder
-- Algorithms: **MD5**, **SHA-1**, **SHA-256** (default: `sha256`)
+- Algorithms: **MD5**, **SHA-1**, **SHA-256**, **SHA-512**, **BLAKE2b** (default: `sha256`)
 - Saves a structured **JSON manifest** with relative path, hash,
   algorithm, size and last-modified time per file
 - Re-verifies a folder against an existing manifest and classifies
@@ -289,6 +289,16 @@ that a file was not tampered with by an adversary.
 The tool keeps MD5 and SHA-1 available so you can validate downloads
 that still publish those legacy checksums, but the default is
 deliberately the safe choice.
+
+### When would you pick SHA-512 or BLAKE2b?
+
+- **SHA-512** — same SHA-2 family as SHA-256 but with a 512-bit digest.
+  Slightly faster than SHA-256 on 64-bit CPUs and gives a larger margin
+  against future attacks; pick it for long-lived archives.
+- **BLAKE2b** — modern, keyed-hash-friendly design from the BLAKE2
+  family (RFC 7693). Typically faster than SHA-2 in pure software and
+  considered cryptographically strong. A good choice when you are
+  hashing very large trees and want to minimise CPU time.
 
 ---
 
